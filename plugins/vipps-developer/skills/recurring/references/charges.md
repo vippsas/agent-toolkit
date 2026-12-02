@@ -1,6 +1,6 @@
 # Recurring charges
 
-Base path `/recurring/v3`. `Idempotency-Key` on every `POST`, `PUT`, `PATCH`, and `DELETE`.
+Base path `/recurring/v3`. `Idempotency-Key` on every `POST`, `PUT`, `PATCH`, and `DELETE`. The key can be up to 50 characters (the limit was 40 before December 2026).
 
 | Operation | Method and path |
 | --------- | --------------- |
