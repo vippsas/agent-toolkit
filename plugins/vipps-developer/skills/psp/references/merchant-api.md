@@ -41,6 +41,7 @@ duplicate merchant.
 - `logo`, when sent, is a base64-encoded PNG, at least 100 × 100 pixels, at most 1000 pixels on the longest side, ideally square.
   It is shown on the landing page, payment screen, and receipt.
 - `address.country` accepts any ISO 3166 country code.
+- `address.postCode` accepts letters, digits, spaces, and hyphens.
 - `termsOfServiceAccepted: true` records that the merchant accepted the terms for sharing user information. It is
   required for profile sharing (userinfo), Login, and Express. Reads return `false` when nothing is recorded.
 - `marketPlaceId` is for invoicing and needs a special contract.
