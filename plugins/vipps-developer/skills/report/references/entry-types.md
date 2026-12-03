@@ -76,21 +76,6 @@ A payout has been scheduled and the balance is now zero. It is always the last e
 Scheduled is not paid. A blocked payout, for example while a merchant proves ownership of a new bank account, still
 produces these entries; the transfers queue up and execute once the block clears.
 
-### `payout-aborted`
-
-A payout could not be executed despite retries, or was cancelled to cover a negative balance the next day. The money
-goes back on the ledger.
-
-### `retained-disputed-capture`
-
-The issuer disputed a capture — suspected fraud, damaged goods — and we deducted it. `pspReference` and `reference`
-are those of the disputed capture.
-
-### `returned-disputed-capture`
-
-The merchant won the dispute and the money came back. Same references again. The retain-and-return cycle can in
-principle repeat for one capture, so do not assume it happens at most once.
-
 ### `correction` (funds)
 
 A manual adjustment. You should normally have heard from us first; if not, ask support. Corrections are how errors are
@@ -110,11 +95,11 @@ data.
 
 ### `capture-fee`
 
-A fee for a capture. `pspReference` and `reference` match the capture.
+A fee for a capture. `pspReference` and `reference` match the capture. There is exactly one `capture-fee` per capture,
+so `pspReference` is unique within the fees ledger as well as within the funds ledger.
 
-Two traps:
+One trap:
 
-- **`pspReference` is not unique on the fees ledger.** One capture can attract several fees.
 - **The `ledgerDate` need not match the capture's.** Match on `pspReference`, never on date.
 
 ### `fees-retained` (fees)
