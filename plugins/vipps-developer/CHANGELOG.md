@@ -11,6 +11,10 @@ The skills restate the Vipps MobilePay developer documentation at
 Most releases are therefore a minor bump carrying a documentation correction. Entries up to and including 1.13.0
 were reconstructed from git history when this file was added, so they are shorter than later ones will be.
 
+## 1.74.0 - 2026-12-03
+
+- Report API: align entry type reference with production
+
 ## 1.73.0 - 2026-12-03
 
 - Update pspReference wording and PSP Merchant API postCode rule
