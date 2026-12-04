@@ -97,7 +97,7 @@ An entry:
 ```json
 {
   "pspReference": "3343121302",
-  "time": "2020-10-05T00:00:00.000000Z",
+  "time": "2020-10-05T00:00:00Z",
   "ledgerDate": "2020-10-05",
   "entryType": "capture",
   "reference": "acme-shop-123-order123abc",
@@ -185,6 +185,21 @@ negative for an extended period, no `payout-scheduled` entry is added, so no per
 and that gap is indistinguishable from a failure to fetch. Keep fetching every ledger date, or read the feed, rather
 than fetching only when a payout arrives.
 
+`time` is always UTC with a `Z` suffix, and trailing zeros in the fractional seconds are removed.
+
+## Matching captures and fees
+
+The `funds` and `fees` ledgers are fetched separately. To get the fee for a capture, join the `capture` entry on
+`funds` with the `capture-fee` entry on `fees` by `pspReference`. It is unique in both ledgers, so the join is one to
+one. A payment captured several times has a separate `pspReference` and `capture-fee` for each capture.
+
+- `reference` is shared by every entry for a payment (captures, refunds, fees). Use it to group a payment, not to match
+  one capture to its fee. Only `capture`, `refund`, `payout-scheduled`, and `capture-fee` carry a `reference`.
+- Do not match on `ledgerDate`: a delayed fee lands on a later date.
+- A missing fee means not booked yet, not zero. Wait for the next ledger date; if still missing, contact customer
+  service.
+- Refunds have no fee entry. `fees-retained` does not equal the day's fees for net settlement merchants.
+
 ## What it will not tell you
 
 - **No sums or totals.** Add the `amount` values yourself.
@@ -240,5 +255,6 @@ Only ask for it when the accounting process actually needs it, and treat what co
 
 Canonical pages: <https://developer.vippsmobilepay.com/docs/APIs/report-api/api-guide/fetching-report-data.md>,
 <https://developer.vippsmobilepay.com/docs/APIs/report-api/api-guide/settlement-process.md>,
+<https://developer.vippsmobilepay.com/docs/APIs/report-api/api-guide/matching-captures-and-fees.md>,
 <https://developer.vippsmobilepay.com/docs/APIs/report-api/api-guide/overview.md>,
 <https://developer.vippsmobilepay.com/docs/APIs/report-api/report-api-faq.md>, spec at `/api/report`.
