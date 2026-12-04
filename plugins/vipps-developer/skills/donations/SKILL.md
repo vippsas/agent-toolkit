@@ -187,6 +187,10 @@ covers only the current tax year being reported.
 - `GET /donations/v1/tax-deduction-consents`: all consents for the current tax year in one `consents` array, no paging,
   ordered by `consentId`. Partners must pass both `businessIdentifierScheme` and `businessIdentifier` (`400` if
   missing); merchants ignore them. `404` if not opted in, or a partner has no access to that merchant.
+- Test with sample consents: add `sample=true` to either endpoint to get two fixed, made-up consents, without being
+  opted in. Use `consentId` `00000000-0000-0000-0000-000000000001` or `...0002` for the single-consent endpoint (any
+  other ID gives `404`). A partner must name the sample merchant: `businessIdentifierScheme=business:NO:ORG` and
+  `businessIdentifier=914275368` (any other gives `404`). The token must still belong to a merchant or partner.
 - Partners use their partner keys. Access is through the partner being on one of the merchant's donations sales units.
 
 ## Donation links and QR codes
