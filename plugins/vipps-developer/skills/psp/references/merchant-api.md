@@ -48,6 +48,9 @@ duplicate merchant.
 
 ## Updating and deactivating
 
+The merchant `status` is `ACTIVE`, `PENDING`, or `DEACTIVATED`. `PENDING` means the sales unit is awaiting
+activation and can process payments once it is `ACTIVE`.
+
 `PATCH` accepts any of `name`, `logo`, `email`, `website`, `address`, `mccCode`, `companyName`,
 `termsOfServiceAccepted`, and `marketPlaceId`, several at once. The MSN and organization number cannot change.
 
