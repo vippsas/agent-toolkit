@@ -83,6 +83,8 @@ changing at `AUTHORIZED`. Reconcile against `aggregate`, not against your own as
 market's [capture deadline](../../payment-lifecycle/SKILL.md#capture-attempt-deadlines) if the bank or card network releases
 the reservation early; the same field is also included in the `epayments.payment.authorized.v1` webhook payload.
 
+When a `paymentDescription` was supplied at creation, the response includes it.
+
 With Express or profile sharing and customer consent, the response also carries `userDetails`, `shippingDetails`, and
 `profile.sub`. With `metadata` on the create request, it comes back here too.
 
