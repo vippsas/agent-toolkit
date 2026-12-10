@@ -112,7 +112,7 @@ Same `POST /recurring/v3/agreements` as a direct integration, with the merchant'
 ```
 
 Same fields as the ePayment `psp` object. In the agreement,
-`pspReference` must match `^[a-zA-Z0-9-_]{1,64}$`, otherwise the request is rejected with
+`pspReference` must match `^[a-zA-Z0-9_-]{1,64}$`, otherwise the request is rejected with
 `400 Bad Request`. The agreement sign-up is a Customer-Initiated Transaction (CIT) the PSP itself processes through the card callback, to verify
 the payment source and confirm the agreement — Vipps MobilePay does not do this for you. `initialCharge` sets
 the CIT amount; omit it and a zero-amount verification runs instead. `initialCharge.description` is optional; if
@@ -141,7 +141,7 @@ with the `invalid-sale-unit` problem type to merchants that are not PSPs:
 
 The batch request is a plain array of charge items (same `type`, `amount`, `description`, `chargeId`,
 `agreementId`, `transactionType` fields as `../recurring/references/charges.md`, plus `due` and `retryDays` for
-`RECURRING` items). An optional `externalId` (`^[a-zA-Z0-9-_]{1,64}$`, not unique, not used for idempotency)
+`RECURRING` items). An optional `externalId` (`^[a-zA-Z0-9_-]{1,64}$`, not unique, not used for idempotency)
 maps a charge to an ID in your system; a bad format is rejected in `failedCharges` with
 `external_id_invalid_format`. `description` is optional here; if omitted, the charge description falls back to the
 agreement's `productName`. The response splits into `successfulCharges`, `failedCharges`, and `retryableCharges`;

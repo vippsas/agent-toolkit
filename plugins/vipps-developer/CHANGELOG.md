@@ -11,6 +11,10 @@ The skills restate the Vipps MobilePay developer documentation at
 Most releases are therefore a minor bump carrying a documentation correction. Entries up to and including 1.13.0
 were reconstructed from git history when this file was added, so they are shorter than later ones will be.
 
+## 1.78.0 - 2026-12-10
+
+- TRE-3263: Recurring Merchant API v3 `orderId` fields now accept underscores
+
 ## 1.77.0 - 2026-12-10
 
 - Note paymentDescription in ePayment get payment response
