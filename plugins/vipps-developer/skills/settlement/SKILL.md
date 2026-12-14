@@ -112,6 +112,9 @@ The default report comes as `xlsx` or `csv`:
 - *Details* entry types are the Report API's `funds` entry types. New types can appear without notice, so do not fail
   on an unknown one. *PSP reference* equals the API's `pspReference`, and *Order ID/Reference* equals `reference`.
 
+From 12 January 2027 some fields change in the CSV and Excel settlement reports, so do not hard-code column names; see
+[the settlements page](https://developer.vippsmobilepay.com/docs/knowledge-base/settlements.md) for example files.
+
 Legacy reports, Norway only, are still available as PDF, XML (schema v3.0), CSV, and XLSX. Example files and the XML
 schema are linked from the settlements page below.
 

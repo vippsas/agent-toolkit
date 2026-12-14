@@ -37,7 +37,7 @@ Base path `/recurring/v3`. `Idempotency-Key` on every `POST`, `PUT`, `PATCH`, an
 | `retryDays` | 0 to 14. Use at least 2. Days of retrying after the due date |
 | `transactionType` | `DIRECT_CAPTURE` or `RESERVE_CAPTURE` |
 | `type` | `RECURRING` (default) or `UNSCHEDULED` |
-| `orderId` | Replaces the generated `chargeId`. Unique per MSN. Recommended |
+| `orderId` | Replaces the generated `chargeId`. Unique per MSN. Recommended. Also accepts `_`: `^[a-zA-Z0-9_-]{1,64}$` |
 | `externalId` | Settlement reports only. Does not replace `chargeId`, no strict uniqueness |
 | `processingMode` | `MULTIPLE_ATTEMPTS` (default) or `SINGLE_ATTEMPT`, which requires `retryDays: 0` |
 
