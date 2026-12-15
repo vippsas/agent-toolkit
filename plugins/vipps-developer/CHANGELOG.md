@@ -11,6 +11,10 @@ The skills restate the Vipps MobilePay developer documentation at
 Most releases are therefore a minor bump carrying a documentation correction. Entries up to and including 1.13.0
 were reconstructed from git history when this file was added, so they are shorter than later ones will be.
 
+## 1.80.0 - 2026-12-15
+
+- Point login skill links at raw Markdown files
+
 ## 1.79.0 - 2026-12-14
 
 - Update skills for Recurring orderId underscores and settlement report change

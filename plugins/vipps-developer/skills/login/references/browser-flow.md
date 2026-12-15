@@ -178,8 +178,8 @@ validate the `acr` claim in the returned ID token.
   a test profile with an inbox you control. In MT you can also reopen the app, then select **Send email** under
   **Profile → Personal information → Email**.
 
-[Mobile Login walkthrough](https://developer.vippsmobilepay.com/docs/APIs/login-api/how-it-works/login-from-mobile/) ·
-[MT test user setup](https://developer.vippsmobilepay.com/docs/knowledge-base/test-environment/#test-users)
+[Mobile Login walkthrough](https://developer.vippsmobilepay.com/docs/APIs/login-api/how-it-works/login-from-mobile.md) ·
+[MT test user setup](https://developer.vippsmobilepay.com/docs/knowledge-base/test-environment.md#test-users)
 
 ## Marketing consents
 
