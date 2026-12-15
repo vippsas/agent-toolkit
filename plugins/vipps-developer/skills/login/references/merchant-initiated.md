@@ -161,7 +161,7 @@ Use `delegatedConsents` with a sales unit that already has the legacy Marketing 
 It also works with CIBA redirect to browser. The portal disables editing when legacy Marketing Consent is
 deactivated. See [portal consent configuration][portal-consent].
 
-[portal-consent]: https://developer.vippsmobilepay.com/docs/knowledge-base/portal/#how-to-configure-marketing-consents-for-login
+[portal-consent]: https://developer.vippsmobilepay.com/docs/knowledge-base/portal.md#how-to-configure-marketing-consents-for-login
 
 Full pages:
 <https://developer.vippsmobilepay.com/docs/APIs/login-api/api-guide/merchant-initiated-login-integration.md>,
