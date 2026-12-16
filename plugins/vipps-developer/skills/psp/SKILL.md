@@ -257,7 +257,7 @@ merchant's events to one URL, so route on `msn` and `reference` in the payload.
 
 Cards can't be added in the test app. Whatever card the user picks, the card callback in test carries a test token,
 a Visa token by default. Specific payment amounts select other tokens, for example `3100` emulates a card that is
-not eligible. The table is in `references/card-callback.md`. For encrypted PAN in test, see the same file.
+not eligible. The table is in `references/card-callback.md`. For encrypted PAN in test (amounts `5400` and `3100`), see the same file.
 
 ## Go live
 

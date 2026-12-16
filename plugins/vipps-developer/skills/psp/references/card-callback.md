@@ -105,7 +105,18 @@ payment amount:
 | `5100` | `4268270087302871` | 09/30 | `AgAAAAAAAIR8CQrXSohbQAAAAAA=` |
 | `5200` | `5413330089010442` | 12/30 | `AgAAAAAAAIR8CQrXSohbQAAAAAA=` |
 | `5300` | `4895370013193500` | 03/30 | `/wAAAAwAUkMTObMAAAAAgS0AAAA==` |
-| Any other amount | `4895370013193500` | 05/30 | `AlhlvxmN2ZKuAAESNFZ4GoABFA==` |
+| Any other amount that returns a token | `4895370013193500` | 05/30 | `AlhlvxmN2ZKuAAESNFZ4GoABFA==` |
+
+### Test encrypted PAN
+
+Include `psp.publicEncryptionKeyId` (any GUID) when creating the test payment, then set the amount:
+
+| Amount (minor units) | Callback result |
+| -------------------- | --------------- |
+| `5400` | Encrypted PAN for a `VISA_DEBIT` card |
+| `3100` | Card not eligible for tokenization, so the callback falls back to an encrypted PAN |
+
+Both callbacks have `cardInfo.cardDataType` `PAN` and include `cardInfo.encryptedPan`.
 
 Full pages: <https://developer.vippsmobilepay.com/docs/APIs/psp-epayment-api/epayment-psp-api-guide.md> and
 <https://developer.vippsmobilepay.com/docs/APIs/psp-recurring-api/recurring-psp-api-guide.md>
