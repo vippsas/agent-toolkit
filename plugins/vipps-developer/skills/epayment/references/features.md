@@ -101,7 +101,7 @@ change their selection, the line is updated, so by the time the payment is autho
 - When `shipping.allowedCountries` is not set, the shipping address must be in the country that corresponds to the
   payment currency. Set `shipping.allowedCountries` to a list of ISO 3166-1 alpha-2 country codes to support other
   shipping countries. Every shipping option's currency must match the payment currency.
-- For `WALLET` payments, the transaction currency must match the country where the sales unit is registered. PSPs
+- The transaction currency must be the currency of the country where the sales unit is registered. PSPs
   using `CARD_PASSTHROUGH` can use any supported currency, subject to their commercial agreement.
 - The customer's address is available only after they consent in the app, as part of the payment. If you need it
   before creating the payment, for example for taxes, you will need to use the Login API to log the customer in first.

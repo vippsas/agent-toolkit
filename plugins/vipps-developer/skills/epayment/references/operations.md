@@ -85,6 +85,8 @@ the reservation early; the same field is also included in the `epayments.payment
 
 When a `paymentDescription` was supplied at creation, the response includes it.
 
+The response includes the card's payment account reference as `paymentMethod.paymentAccountReference` when available.
+
 With Express or profile sharing and customer consent, the response also carries `userDetails`, `shippingDetails`, and
 `profile.sub`. With `metadata` on the create request, it comes back here too.
 
