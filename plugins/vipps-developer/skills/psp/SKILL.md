@@ -127,6 +127,10 @@ Nothing to build beyond handling that callback.
 PSPs can call only these Recurring endpoints: draft, update, list, and get agreements; get and list charges; the
 three v4 charge endpoints below; and v3 capture, refund, and cancel. Anything else is not available to PSPs.
 
+Stopping a PSP agreement (`PATCH` with `{"status": "STOPPED"}`) cancels only `PENDING` and `DUE` charges. `RESERVED`
+and `PARTIALLY_CAPTURED` charges, including the initial charge, are kept so you can still capture them. Cancel
+the ones you will not capture.
+
 ### Recurring PSP: charges
 
 Charges are PSP-initiated, batched, and use dedicated v4 endpoints, not the v3 ones in `../recurring/SKILL.md` —

@@ -129,7 +129,8 @@ controls notifications for successful charges.
 - Refund with `POST .../refund` and `{ "amount": ..., "description": ... }`, up to 365 days after reservation, in parts
   if needed.
 - Stopping the agreement cancels `PENDING`, `DUE`, and `RESERVED` charges, except that a customer-initiated stop leaves
-  `RESERVED` charges for you to capture or cancel.
+  `RESERVED` charges for you to capture or cancel. On PSP agreements, `RESERVED` and `PARTIALLY_CAPTURED` charges
+  are never cancelled by a stop.
 
 ## Creating many charges at once
 

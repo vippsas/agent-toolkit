@@ -177,6 +177,8 @@ sentence.
   other property of a stopped agreement still returns `400`.
 - Stopping cancels `PENDING`, `DUE`, and `RESERVED` charges.
 - When the **customer** stops the agreement in the app, `RESERVED` charges are not cancelled. Capture or cancel them.
+- On PSP agreements, stopping cancels only `PENDING` and `DUE` charges. `RESERVED` and `PARTIALLY_CAPTURED` charges
+  survive so the PSP can still capture them; cancel the ones you will not capture.
 - Subscribe to `recurring.agreement-stopped.v1`. Its `actor` field tells you whether the merchant or the customer did
   it. Also `recurring.agreement-activated.v1`, `-rejected.v1`, `-expired.v1`.
 - Agreement webhook payloads omit fields with null values: `agreementExternalId` is there only if you supplied one, and
