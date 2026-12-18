@@ -11,6 +11,10 @@ The skills restate the Vipps MobilePay developer documentation at
 Most releases are therefore a minor bump carrying a documentation correction. Entries up to and including 1.13.0
 were reconstructed from git history when this file was added, so they are shorter than later ones will be.
 
+## 1.83.0 - 2026-12-18
+
+- Update skills for PSP agreement stop behavior
+
 ## 1.82.0 - 2026-12-17
 
 - Add ePayment payment account reference and update currency rule
